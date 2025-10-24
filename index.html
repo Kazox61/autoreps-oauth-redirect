@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to App...</title>
+  <script type="text/javascript">
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get('code');
+      if (code) {
+        window.location = `autoreps://oauth-callback?code=${code}`;
+      } else {
+        document.body.innerHTML = "<h1>Authorization code missing</h1>";
+      }
+    };
+  </script>
+</head>
+<body>
+  <h1>Redirecting to app...</h1>
+</body>
+</html>
